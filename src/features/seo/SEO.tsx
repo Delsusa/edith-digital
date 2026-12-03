@@ -174,9 +174,12 @@ export function generateVideoObjectSchema(video: {
   }
 }
 
-export function generateBreadcrumbSchema(
-  items: Array<{ name: string; url: string }>,
-) {
+interface BreadcrumbItem {
+  name: string
+  url: string
+}
+
+export function generateBreadcrumbSchema(items: Array<BreadcrumbItem>) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -189,9 +192,12 @@ export function generateBreadcrumbSchema(
   }
 }
 
-export function generateFAQSchema(
-  faqs: Array<{ question: string; answer: string }>,
-) {
+interface FAQItem {
+  question: string
+  answer: string
+}
+
+export function generateFAQSchema(faqs: Array<FAQItem>) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",

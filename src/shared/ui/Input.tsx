@@ -111,12 +111,17 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
 Textarea.displayName = "Textarea"
 
+interface SelectOption {
+  value: string
+  label: string
+}
+
 export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   label?: string
   error?: string
   hint?: string
   fullWidth?: boolean
-  options: { value: string; label: string }[]
+  options: SelectOption[]
   placeholder?: string
 }
 

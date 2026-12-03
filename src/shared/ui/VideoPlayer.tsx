@@ -188,6 +188,12 @@ export function VideoPlayer({
   )
 }
 
+interface VideoGridColumns {
+  mobile: number
+  tablet: number
+  desktop: number
+}
+
 export interface VideoGridProps {
   videos: Array<{
     id: string
@@ -196,7 +202,7 @@ export interface VideoGridProps {
     publishedAt?: string
     viewCount?: number
   }>
-  columns?: { mobile: number; tablet: number; desktop: number }
+  columns?: VideoGridColumns
   className?: string
 }
 

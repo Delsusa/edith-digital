@@ -25,7 +25,10 @@ async function fetchYouTubeVideos(): Promise<YouTubeVideo[]> {
   // Add timeout using Promise.race to prevent hanging on Netlify
   const feedPromise = parser.parseURL(YOUTUBE_RSS_URL)
   const timeoutPromise = new Promise<never>((_, reject) =>
-    setTimeout(() => reject(new Error("YouTube RSS fetch timeout (15s)")), 15000)
+    setTimeout(
+      () => reject(new Error("YouTube RSS fetch timeout (15s)")),
+      15000,
+    ),
   )
 
   const feed = await Promise.race([feedPromise, timeoutPromise])
@@ -78,11 +81,16 @@ async function main() {
     writeFileSync(outputPath, JSON.stringify(videos, null, 2))
     console.log(`Videos saved to ${outputPath}`)
   } catch (error) {
-    console.warn("YouTube fetch failed, using fallback:", error instanceof Error ? error.message : String(error))
+    console.warn(
+      "YouTube fetch failed, using fallback:",
+      error instanceof Error ? error.message : String(error),
+    )
 
     const fallbackVideos = getFallbackVideos()
     if (fallbackVideos.length > 0) {
-      console.log(`Using ${fallbackVideos.length} videos from committed fallback`)
+      console.log(
+        `Using ${fallbackVideos.length} videos from committed fallback`,
+      )
       writeFileSync(outputPath, JSON.stringify(fallbackVideos, null, 2))
     } else {
       console.warn("No fallback available, writing empty array")

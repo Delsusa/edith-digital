@@ -42,9 +42,12 @@ const contactSchema = z.object({
 
 type ContactFormData = z.infer<typeof contactSchema>
 
-async function submitContactForm(
-  data: ContactFormData,
-): Promise<{ success: boolean; message?: string }> {
+interface SubmitResult {
+  success: boolean
+  message?: string
+}
+
+async function submitContactForm(data: ContactFormData): Promise<SubmitResult> {
   const { honeypot, ...formData } = data
   if (honeypot) throw new Error("Spam détecté")
 
