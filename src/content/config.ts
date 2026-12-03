@@ -5,7 +5,7 @@ export const siteConfig: SiteConfig = {
   description:
     "Agence digitale spécialisée dans la création de sites web, le développement, le design graphique et le référencement SEO. Accompagnement sur-mesure pour votre transformation numérique.",
   url: "https://edithdigital.com",
-  ogImage: "/og-image.jpg",
+  ogImage: "/og-image.svg",
   twitterHandle: "@edithdigital",
   contactEmail: "contact@edithdigital.com",
   contactPhone: "+33 6 78 58 13 06",

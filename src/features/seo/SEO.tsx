@@ -12,7 +12,7 @@ const DEFAULT_SEO: SEOConfig = {
 
 const SITE_URL = "https://edithdigital.com"
 const SITE_NAME = "Edith Digital Services"
-const DEFAULT_OG_IMAGE = "/og-image.jpg"
+const DEFAULT_OG_IMAGE = "/og-image.svg"
 
 export function SEO({
   title,
