@@ -175,7 +175,7 @@ export function generateVideoObjectSchema(video: {
 }
 
 export function generateBreadcrumbSchema(
-  items: Array<{ name: string url: string }>,
+  items: Array<{ name: string; url: string }>,
 ) {
   return {
     "@context": "https://schema.org",
@@ -190,7 +190,7 @@ export function generateBreadcrumbSchema(
 }
 
 export function generateFAQSchema(
-  faqs: Array<{ question: string answer: string }>,
+  faqs: Array<{ question: string; answer: string }>,
 ) {
   return {
     "@context": "https://schema.org",

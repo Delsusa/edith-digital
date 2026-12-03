@@ -116,7 +116,7 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   error?: string
   hint?: string
   fullWidth?: boolean
-  options: { value: string label: string }[]
+  options: { value: string; label: string }[]
   placeholder?: string
 }
 

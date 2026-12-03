@@ -196,7 +196,7 @@ export interface VideoGridProps {
     publishedAt?: string
     viewCount?: number
   }>
-  columns?: { mobile: number tablet: number desktop: number }
+  columns?: { mobile: number; tablet: number; desktop: number }
   className?: string
 }
 

@@ -40,7 +40,7 @@ export function useReducedMotion(): boolean {
   return reduced
 }
 
-export function useScrollPosition(): { x: number y: number } {
+export function useScrollPosition(): { x: number; y: number } {
   const [position, setPosition] = useState({ x: 0, y: 0 })
 
   useEffect(() => {
