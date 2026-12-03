@@ -59,9 +59,12 @@ function sanitizeInput(input: string): string {
     .trim()
 }
 
-function buildEmailContent(
-  data: ContactFormData,
-): { text: string html: string } {
+interface EmailContent {
+  text: string
+  html: string
+}
+
+function buildEmailContent(data: ContactFormData): EmailContent {
   const subjectLabel = SUBJECT_LABELS[data.subject] || data.subject
   const serviceLabel = data.service
     ? SERVICE_LABELS[data.service] || data.service
@@ -150,13 +153,18 @@ Date : ${new Date().toLocaleString("fr-FR")}
   return { text, html }
 }
 
+interface SendEmailResult {
+  success: boolean
+  error?: string
+}
+
 async function sendEmailViaResend(
   to: string,
   from: string,
   subject: string,
   text: string,
   html: string,
-): Promise<{ success: boolean error?: string }> {
+): Promise<SendEmailResult> {
   if (!RESEND_API_KEY) {
     return { success: false, error: "RESEND_API_KEY non configurée" }
   }
