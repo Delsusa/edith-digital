@@ -5,7 +5,6 @@
 
 [functions]
   node_bundler = "esbuild"
-  included_files = ["scripts/fetch-youtube.js"]
 
 [[headers]]
   for = "/*"
@@ -26,12 +25,6 @@
 [[redirects]]
   from = "/*"
   to = "/index.html"
-  status = 200
-  conditions = {Role = ["admin"]}
-
-[[redirects]]
-  from = "/api/youtube-videos.json"
-  to = "/api/youtube-videos.json"
   status = 200
 
 [build.environment]
