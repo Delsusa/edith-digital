@@ -1,0 +1,8 @@
+{
+  "title": "edith-digital",
+  "description": "Edith Digital - A digital experience",
+  "language": "en",
+  "robots": {
+    "index": true
+  }
+}
