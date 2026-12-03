@@ -1,5 +1,5 @@
 import Parser from "rss-parser"
-import { writeFileSync, mkdirSync, existsSync } from "fs"
+import { writeFileSync, mkdirSync, existsSync, readFileSync } from "fs"
 import { resolve, dirname } from "path"
 import { fileURLToPath } from "url"
 
@@ -21,7 +21,14 @@ interface YouTubeVideo {
 
 async function fetchYouTubeVideos(): Promise<YouTubeVideo[]> {
   const parser = new Parser()
-  const feed = await parser.parseURL(YOUTUBE_RSS_URL)
+
+  // Add timeout using Promise.race to prevent hanging on Netlify
+  const feedPromise = parser.parseURL(YOUTUBE_RSS_URL)
+  const timeoutPromise = new Promise<never>((_, reject) =>
+    setTimeout(() => reject(new Error("YouTube RSS fetch timeout (15s)")), 15000)
+  )
+
+  const feed = await Promise.race([feedPromise, timeoutPromise])
 
   const videos: YouTubeVideo[] = feed.items.map((item) => {
     const videoId = item.guid || item.link?.split("/").pop() || ""
@@ -42,23 +49,46 @@ async function fetchYouTubeVideos(): Promise<YouTubeVideo[]> {
   return videos
 }
 
+function getFallbackVideos(): YouTubeVideo[] {
+  const fallbackPath = resolve(__dirname, "../public/api/youtube-videos.json")
+  if (existsSync(fallbackPath)) {
+    try {
+      const content = readFileSync(fallbackPath, "utf-8")
+      return JSON.parse(content)
+    } catch {
+      // Fallback file corrupted or invalid
+    }
+  }
+  return []
+}
+
 async function main() {
+  const outputDir = resolve(__dirname, "../public/api")
+  const outputPath = resolve(outputDir, "youtube-videos.json")
+
+  if (!existsSync(outputDir)) {
+    mkdirSync(outputDir, { recursive: true })
+  }
+
   try {
     console.log("Fetching YouTube videos from RSS feed...")
     const videos = await fetchYouTubeVideos()
     console.log(`Fetched ${videos.length} videos`)
 
-    const outputDir = resolve(__dirname, "../public/api")
-    if (!existsSync(outputDir)) {
-      mkdirSync(outputDir, { recursive: true })
-    }
-
-    const outputPath = resolve(outputDir, "youtube-videos.json")
     writeFileSync(outputPath, JSON.stringify(videos, null, 2))
     console.log(`Videos saved to ${outputPath}`)
   } catch (error) {
-    console.error("Error fetching YouTube videos:", error)
-    process.exit(1)
+    console.warn("YouTube fetch failed, using fallback:", error instanceof Error ? error.message : String(error))
+
+    const fallbackVideos = getFallbackVideos()
+    if (fallbackVideos.length > 0) {
+      console.log(`Using ${fallbackVideos.length} videos from committed fallback`)
+      writeFileSync(outputPath, JSON.stringify(fallbackVideos, null, 2))
+    } else {
+      console.warn("No fallback available, writing empty array")
+      writeFileSync(outputPath, JSON.stringify([], null, 2))
+    }
+    // Don't fail the build - YouTube is optional enhancement
   }
 }
 
