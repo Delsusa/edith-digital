@@ -1,6 +1,9 @@
-import { Parser } from "rss-parser"
+import Parser from "rss-parser"
 import { writeFileSync, mkdirSync, existsSync } from "fs"
-import { resolve } from "path"
+import { resolve, dirname } from "path"
+import { fileURLToPath } from "url"
+
+const __dirname = dirname(fileURLToPath(import.meta.url))
 
 const YOUTUBE_RSS_URL =
   "https://www.youtube.com/feeds/videos.xml?channel_id=UCXJ7rZT2kbDkdVG30qNeTWQ"
