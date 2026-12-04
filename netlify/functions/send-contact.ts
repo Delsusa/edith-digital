@@ -13,9 +13,8 @@ interface ContactFormData {
 }
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY
-const CONTACT_EMAIL_TO = process.env.CONTACT_EMAIL_TO || "g.welako@gmail.com"
-const CONTACT_EMAIL_FROM =
-  process.env.CONTACT_EMAIL_FROM || "noreply@edithdigital.com"
+const CONTACT_EMAIL_TO = process.env.CONTACT_EMAIL_TO
+const CONTACT_EMAIL_FROM = process.env.CONTACT_EMAIL_FROM
 
 const SUBJECT_LABELS: Record<string, string> = {
   devis: "Demande de devis",
@@ -211,6 +210,17 @@ const handler: Handler = async (
     return {
       statusCode: 405,
       body: JSON.stringify({ message: "Méthode non autorisée" }),
+    }
+  }
+
+  if (!RESEND_API_KEY || !CONTACT_EMAIL_TO || !CONTACT_EMAIL_FROM) {
+    console.error("Missing required environment variables")
+    return {
+      statusCode: 500,
+      body: JSON.stringify({
+        message:
+          "Configuration serveur incomplète. Contactez l'administrateur.",
+      }),
     }
   }
 
